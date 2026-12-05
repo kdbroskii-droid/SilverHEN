@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d16">
+<meta name="description" content="SilverHEN — a clean, community-oriented PS4 firmware research dashboard.">
+<title>SilverHEN · PS4 Research Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#090d16;--panel:#111827;--panel2:#151f30;--line:#263348;--muted:#91a0b7;--text:#edf3ff;--blue:#4e9cff;--cyan:#63d5e8;--green:#54d6a0;--amber:#f4bd64}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#18345a 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.side{background:#0c121e;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:0 9px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#3488f5,#55d5df);display:grid;place-items:center;color:#06101d;font-weight:900;font-size:18px;box-shadow:0 8px 28px #3488f544}.brand strong{font-size:17px;letter-spacing:.04em}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.nav-label{color:#65748c;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#a9b7cb;text-align:left;padding:11px 12px;border-radius:10px;font:inherit;cursor:pointer;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{background:#17263b;color:white}.nav button.active{box-shadow:inset 2px 0 var(--blue)}.nav .ico{width:19px;text-align:center;color:#7e9fc9}.side-foot{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--muted);font-size:12px}.side-foot b{display:block;color:#dce8fa;font-size:13px;margin-bottom:3px}
+main{padding:34px clamp(18px,4vw,56px) 55px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:34px}.crumb{color:var(--muted);font-size:13px}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #285443;background:#10291f;color:#7ce1b2;border-radius:99px;padding:6px 11px;font-size:11px;font-weight:700}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px #54d6a0}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:27px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(31px,5vw,48px);letter-spacing:-.045em;line-height:1.08;margin:9px 0 12px}.hero p{color:var(--muted);max-width:650px;margin:0}.hero-mark{width:100px;height:100px;border-radius:28px;background:linear-gradient(145deg,#173a65,#101a2b);border:1px solid #2d4b70;display:grid;place-items:center;font-size:42px;color:#78b8ff;flex:none;box-shadow:0 18px 55px #0005}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:linear-gradient(145deg,#141f30,#101724);border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0;box-shadow:0 12px 35px #0002}.stat{grid-column:span 3}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:27px;font-weight:750;letter-spacing:-.04em;margin:7px 0 1px}.stat .hint{font-size:11px;color:#7f91aa}.section{grid-column:span 8}.aside{grid-column:span 4}.wide{grid-column:span 12}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.card h2{font-size:15px;margin:0;letter-spacing:-.01em}.sub{color:var(--muted);font-size:12px}.tag{border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:#aebed4;font-size:10px}.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.module{background:#0e1725;border:1px solid #24344a;border-radius:12px;padding:15px;display:flex;gap:13px;align-items:flex-start}.module-icon{width:36px;height:36px;border-radius:10px;background:#1a3453;color:#7bbaff;display:grid;place-items:center;font-size:17px;flex:none}.module b{display:block;font-size:13px;margin-bottom:3px}.module span{color:var(--muted);font-size:11px}.rowline{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #202d40;font-size:12px}.rowline:last-child{border:0}.state{color:var(--green);font-size:11px}.state.neutral{color:var(--amber)}.notice{border:1px solid #35435a;background:#121d2c;border-radius:12px;padding:14px 15px;color:#aebed4;font-size:12px}.notice strong{color:#e8f1ff}.activity{display:grid;gap:13px}.event{display:flex;gap:11px;align-items:flex-start}.event-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:6px;box-shadow:0 0 10px #4e9cff66}.event b{font-size:12px;display:block}.event span{color:var(--muted);font-size:11px}.page{display:none}.page.active{display:block}.page-title{font-size:25px;margin:0 0 7px}.page-intro{color:var(--muted);margin:0 0 22px;max-width:700px}.empty{padding:25px;text-align:center;border:1px dashed #35445a;border-radius:12px;color:var(--muted);font-size:13px}.btn{border:1px solid #35577d;background:#17375d;color:#e7f3ff;border-radius:9px;padding:9px 13px;font-weight:650;font-size:12px;cursor:pointer}.btn:hover{background:#204b7d}.filebox{border:1px dashed #3a526f;border-radius:13px;padding:24px;text-align:center;background:#0e1725}.filebox input{max-width:100%;color:var(--muted);font-size:12px}.fileinfo{margin-top:12px;color:#b9c8dc;font-size:12px;overflow-wrap:anywhere}.footer{color:#66758b;font-size:11px;text-align:center;margin-top:28px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;border-right:0;border-bottom:1px solid var(--line);padding:13px 16px;gap:13px}.brand{padding:0 3px}.nav-label,.side-foot{display:none}.nav{display:flex;overflow-x:auto}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.side nav{min-width:0}main{padding-top:24px}.stat{grid-column:span 6}.section,.aside{grid-column:span 12}.hero-mark{width:72px;height:72px;font-size:30px}}
+@media(max-width:520px){.hero-mark{display:none}.modules{grid-template-columns:1fr}.stat{grid-column:span 6}.stat .value{font-size:23px}.top{margin-bottom:23px}.card{padding:15px}.nav button{gap:7px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="mark">S</div><div><strong>SilverHEN</strong><small>Research Studio</small></div></div>
+  <div><div class="nav-label">Workspace</div><nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">◫</span> Overview</button>
+    <button data-page="firmware"><span class="ico">▤</span> Firmware notes</button>
+    <button data-page="files"><span class="ico">⌕</span> File inspector</button>
+    <button data-page="compare"><span class="ico">⇄</span> Comparisons</button>
+    <button data-page="docs"><span class="ico">▧</span> Documentation</button>
+  </nav></div>
+  <div class="side-foot"><b>Independent project</b>Research dashboard and safe file-metadata utilities. No console exploit is included.</div>
+</aside>
+<main>
+  <div class="top"><div class="crumb">Workspace / <span id="crumb">Overview</span></div><span class="pill"><i class="dot"></i> Interface online</span></div>
+
+  <section class="page active" id="page-overview">
+    <div class="hero"><div><div class="eyebrow">PlayStation research workspace</div><h1>SilverHEN<br>Research Studio</h1><p>A tidy workspace for firmware notes, file metadata, version records and technical documentation.</p></div><div class="hero-mark">⌘</div></div>
+    <div class="grid">
+      <div class="card stat"><div class="label">Workspace target</div><div class="value">PS4</div><div class="hint">Console research</div></div>
+      <div class="card stat"><div class="label">Tracked firmware</div><div class="value">14.04</div><div class="hint">User-selected reference</div></div>
+      <div class="card stat"><div class="label">Tools included</div><div class="value">01</div><div class="hint">Local metadata inspector</div></div>
+      <div class="card stat"><div class="label">Exploit components</div><div class="value">0</div><div class="hint">Not included by design</div></div>
+      <div class="card section"><div class="card-head"><h2>Research modules</h2><span class="tag">Workspace</span></div><div class="modules">
+        <div class="module"><div class="module-icon">▤</div><div><b>Firmware notebook</b><span>Record version details, observations and references.</span></div></div>
+        <div class="module"><div class="module-icon">⌕</div><div><b>File inspector</b><span>View local file names, sizes and MIME hints.</span></div></div>
+        <div class="module"><div class="module-icon">⇄</div><div><b>Version comparison</b><span>Keep side-by-side notes about firmware releases.</span></div></div>
+        <div class="module"><div class="module-icon">▧</div><div><b>Documentation</b><span>Read project scope, limitations and setup notes.</span></div></div>
+      </div></div>
+      <div class="card aside"><div class="card-head"><h2>Project status</h2><span class="tag">Current</span></div>
+        <div class="rowline"><span>Website interface</span><span class="state">Ready</span></div>
+        <div class="rowline"><span>Local metadata viewer</span><span class="state">Ready</span></div>
+        <div class="rowline"><span>Firmware notes</span><span class="state neutral">Manual</span></div>
+        <div class="rowline"><span>Exploit / payload code</span><span class="state neutral">Excluded</span></div>
+      </div>
+      <div class="card wide"><div class="card-head"><h2>Recent workspace activity</h2><span class="sub">Local demo data</span></div><div class="activity">
+        <div class="event"><i class="event-dot"></i><div><b>SilverHEN workspace created</b><span>Static dashboard and responsive navigation</span></div></div>
+        <div class="event"><i class="event-dot"></i><div><b>PS4 14.04 added as a reference</b><span>Reference supplied by the project owner</span></div></div>
+        <div class="event"><i class="event-dot"></i><div><b>Safe project scope defined</b><span>Documentation and file metadata only</span></div></div>
+      </div></div>
+      <div class="wide notice"><strong>Scope note</strong> — SilverHEN is an independent research dashboard. It does not contain, host, launch or repair jailbreak exploits, kernel patches, payloads or console-bypass code.</div>
+    </div>
+  </section>
+
+  <section class="page" id="page-firmware">
+    <h1 class="page-title">Firmware notes</h1><p class="page-intro">Keep a readable record of firmware versions and observations. Entries below are editable project notes, not claims of jailbreak compatibility.</p>
+    <div class="card"><div class="card-head"><h2>Reference entry</h2><span class="tag">User supplied</span></div><div class="rowline"><span>Platform</span><b>PlayStation 4 Pro</b></div><div class="rowline"><span>Model reference</span><b>CUH-7116B</b></div><div class="rowline"><span>Firmware reference</span><b>14.04</b></div><div class="rowline"><span>Verification</span><span class="state neutral">Not independently verified</span></div></div>
+  </section>
+
+  <section class="page" id="page-files">
+    <h1 class="page-title">File inspector</h1><p class="page-intro">Select a file to display basic local metadata. The file stays in your browser; its contents are not uploaded or executed.</p>
+    <div class="card"><div class="filebox"><div style="font-size:28px;margin-bottom:8px">⇧</div><b>Choose a local file</b><p class="sub">Metadata only · no upload · no execution</p><input id="file-input" type="file"><div class="fileinfo" id="file-info">No file selected.</div></div></div>
+  </section>
+
+  <section class="page" id="page-compare">
+    <h1 class="page-title">Version comparisons</h1><p class="page-intro">A place to document release-to-release observations. This page does not calculate exploit offsets or generate patches.</p>
+    <div class="card"><div class="card-head"><h2>Comparison workspace</h2><span class="tag">Manual notes</span></div><div class="empty">No comparison notes yet.<br><span class="sub">Add findings to the project documentation as they are verified.</span></div></div>
+  </section>
+
+  <section class="page" id="page-docs">
+    <h1 class="page-title">Documentation</h1><p class="page-intro">Project purpose, safe usage and contribution notes.</p>
+    <div class="grid">
+      <div class="card section"><h2>What is SilverHEN?</h2><p class="sub">SilverHEN is a lightweight, browser-based PS4 research notebook. It organizes firmware references, local file metadata and technical notes in one responsive interface.</p><h2 style="margin-top:22px">Design principles</h2><div class="rowline"><span>Mobile-first layout</span><span class="state">Included</span></div><div class="rowline"><span>Local-only file metadata</span><span class="state">Included</span></div><div class="rowline"><span>Clear verification labels</span><span class="state">Included</span></div><div class="rowline"><span>Exploit execution or payload hosting</span><span class="state neutral">Out of scope</span></div></div>
+      <div class="card aside"><h2>Project links</h2><p class="sub">Source code and issue tracking are hosted on GitHub.</p><a class="btn" href="https://github.com/kdbroskii-droid/SilverHEN" target="_blank" rel="noreferrer">Open SilverHEN repository ↗</a></div>
+    </div>
+  </section>
+  <div class="footer">SilverHEN · Independent community research interface · Static website</div>
+</main>
+</div>
+<script>
+const buttons=[...document.querySelectorAll('[data-page]')];
+const pages=[...document.querySelectorAll('.page')];
+const crumb=document.getElementById('crumb');
+buttons.forEach(button=>button.addEventListener('click',()=>{
+  const key=button.dataset.page;
+  buttons.forEach(b=>b.classList.toggle('active',b===button));
+  pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+key));
+  crumb.textContent=button.textContent.trim();
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+document.getElementById('file-input').addEventListener('change',event=>{
+  const file=event.target.files && event.target.files[0];
+  const out=document.getElementById('file-info');
+  if(!file){out.textContent='No file selected.';return;}
+  const size=file.size<1024?file.size+' bytes':file.size<1048576?(file.size/1024).toFixed(1)+' KB':(file.size/1048576).toFixed(2)+' MB';
+  out.textContent='Name: '+file.name+' · Size: '+size+' · Type: '+(file.type||'Unknown')+' · Last modified: '+new Date(file.lastModified).toLocaleString();
+});
+</script>
+</body>
+</html>
